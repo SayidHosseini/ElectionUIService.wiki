@@ -339,7 +339,7 @@ This is used to logout. The user needs to login first to make this request. The 
             <td>
                 <strong>400</strong> Invalid Parameters
                 <br />
-                <strong>401</strong> Invalid Token / Not Authorized
+                <strong>401</strong> Invalid Token
                 <br />
                 <strong>403</strong> Invalid / Expired Session
             </td>
