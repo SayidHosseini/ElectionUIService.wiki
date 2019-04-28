@@ -1,7 +1,3 @@
-= API Reference =
-
-Here you can find the API reference of the project.
-
 {empty} +
 
 == Heartbeat ==
@@ -53,7 +49,7 @@ This is used to register a new user.
         </tr>
         <tr>
             <th>URL</th>
-            <td>/users/register</td>
+            <td>/user/register</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -64,7 +60,7 @@ This is used to register a new user.
     "name": "A NAME",
     "profileImage": "PATH TO PROFILE IMAGE",
     "email": "A VALID EMAIL ADDRESS",
-    "password": "A PASSWORD"
+    "password": "A VALID PASSWORD"
 }
 </pre>
             </td>
@@ -103,7 +99,7 @@ This is used to login. It returns a `JWT` token which is sent in request body, w
         </tr>
         <tr>
             <th>URL</th>
-            <td>/users/login</td>
+            <td>/user/login</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -112,7 +108,7 @@ This is used to login. It returns a `JWT` token which is sent in request body, w
 <pre>
 {
     "email": "A VALID EMAIL ADDRESS",
-    "password": "A PASSWORD"
+    "password": "A VALID PASSWORD"
 }
 </pre>
             </td>
@@ -153,7 +149,7 @@ This is to check if the user is logged in. The user needs to login first to make
         </tr>
         <tr>
             <th>URL</th>
-            <td>/users/isLoggedIn</td>
+            <td>/user/verify/loggedIn</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -204,7 +200,7 @@ This is used to edit user profile. The user needs to login first to make this re
         </tr>
         <tr>
             <th>URL</th>
-            <td>/users/edit</td>
+            <td>/user/profile/edit</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -242,6 +238,57 @@ This is used to edit user profile. The user needs to login first to make this re
 
 {empty} +
 
+== Change Password ==
+This is used to change user password. The user needs to login first to make this request.
+
+++++
+
+<table>
+    <tbody>
+        <tr>
+            <th>HTTP Method</th>
+            <td>PUT</td>
+        </tr>
+        <tr>
+            <th>URL</th>
+            <td>/user/password/edit</td>
+        </tr>
+        <tr>
+            <th>Request Body</th>
+            <td>
+                <p> </p>
+<pre>
+{
+    "token": "A VALID JWT TOKEN",
+    "password": "CURRENT PASSWORD",
+    "newPassword": "A NEW VALID PASSWORD"
+}
+</pre>
+            </td>
+        </tr>
+        <tr>
+            <th>Response OK</th>
+            <td>
+                <strong>200</strong> OK
+            </td>
+        </tr>
+        <tr>
+            <th>Response ERROR</th>
+            <td>
+                <strong>400</strong> Invalid Parameters
+                <br />
+                <strong>401</strong> Invalid Token / Not Authorized
+                <br />
+                <strong>403</strong> Invalid / Expired Session
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+++++
+
+{empty} +
+
 == Get Role ==
 This is used to get the current role of a user. The user needs to login first to make this request. Both `admin` and `user` roles can do this.
 
@@ -255,7 +302,7 @@ This is used to get the current role of a user. The user needs to login first to
         </tr>
         <tr>
             <th>URL</th>
-            <td>/users/role</td>
+            <td>/user/role</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -314,7 +361,7 @@ This is used to change the current role of a user. The user needs to login first
         </tr>
         <tr>
             <th>URL</th>
-            <td>/users/role</td>
+            <td>/user/role</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -369,7 +416,7 @@ This is used to logout. The user needs to login first to make this request. The 
         </tr>
         <tr>
             <th>URL</th>
-            <td>/users/logout</td>
+            <td>/user/logout</td>
         </tr>
         <tr>
             <th>Request Body</th>
