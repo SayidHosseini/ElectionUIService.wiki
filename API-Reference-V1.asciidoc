@@ -55,8 +55,6 @@ This is used to register a new user.
                 <p> </p>
 <pre>
 {
-    "name": "A NAME",
-    "profileImage": "PATH TO PROFILE IMAGE",
     "email": "A VALID EMAIL ADDRESS",
     "password": "A VALID PASSWORD"
 }
@@ -134,7 +132,7 @@ This is used to login. It returns a `JWT` token which is sent in request body, w
 
 {empty} +
 
-== Check Login ==
+== Validate Token ==
 This is to check if the user is logged in. The user needs to login first to make this request.
 
 ++++
