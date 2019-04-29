@@ -11,7 +11,7 @@ This is used to check if the service is up.
         </tr>
         <tr>
             <th>URL</th>
-            <td>/</td>
+            <td>/auth/v1/heartbeat</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -47,7 +47,7 @@ This is used to register a new user.
         </tr>
         <tr>
             <th>URL</th>
-            <td>/user/register</td>
+            <td>/auth/v1/user/register</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -97,7 +97,7 @@ This is used to login. It returns a `JWT` token which is sent in request body, w
         </tr>
         <tr>
             <th>URL</th>
-            <td>/user/login</td>
+            <td>/auth/v1/user/login</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -147,7 +147,7 @@ This is to check if the user is logged in. The user needs to login first to make
         </tr>
         <tr>
             <th>URL</th>
-            <td>/user/verify/loggedIn</td>
+            <td>/auth/v1/validate/token</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -185,57 +185,6 @@ This is to check if the user is logged in. The user needs to login first to make
 
 {empty} +
 
-== Edit Profile ==
-This is used to edit user profile. The user needs to login first to make this request. Except E-mail, everything else is editable.
-
-++++
-
-<table>
-    <tbody>
-        <tr>
-            <th>HTTP Method</th>
-            <td>PUT</td>
-        </tr>
-        <tr>
-            <th>URL</th>
-            <td>/user/profile/edit</td>
-        </tr>
-        <tr>
-            <th>Request Body</th>
-            <td>
-                <p> </p>
-<pre>
-{
-    "token": "A VALID JWT TOKEN",
-    "name": "A NAME",
-    "profileImage": "PATH TO PROFILE IMAGE"
-}
-</pre>
-            </td>
-        </tr>
-        <tr>
-            <th>Response OK</th>
-            <td>
-                <strong>200</strong> OK
-            </td>
-        </tr>
-        <tr>
-            <th>Response ERROR</th>
-            <td>
-                <strong>400</strong> Invalid Parameters
-                <br />
-                <strong>401</strong> Invalid Token
-                <br />
-                <strong>403</strong> Invalid / Expired Session
-            </td>
-        </tr>
-    </tbody>
-</table>
-
-++++
-
-{empty} +
-
 == Change Password ==
 This is used to change user password. The user needs to login first to make this request.
 
@@ -249,7 +198,7 @@ This is used to change user password. The user needs to login first to make this
         </tr>
         <tr>
             <th>URL</th>
-            <td>/user/password/edit</td>
+            <td>/auth/v1/user/changePassword</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -300,7 +249,7 @@ This is used to get the current role of a user. The user needs to login first to
         </tr>
         <tr>
             <th>URL</th>
-            <td>/user/role</td>
+            <td>/auth/v1/user/role</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -359,7 +308,7 @@ This is used to change the current role of a user. The user needs to login first
         </tr>
         <tr>
             <th>URL</th>
-            <td>/user/role</td>
+            <td>/auth/v1/user/role</td>
         </tr>
         <tr>
             <th>Request Body</th>
@@ -414,7 +363,7 @@ This is used to logout. The user needs to login first to make this request. The 
         </tr>
         <tr>
             <th>URL</th>
-            <td>/user/logout</td>
+            <td>/auth/v1/user/logout</td>
         </tr>
         <tr>
             <th>Request Body</th>
